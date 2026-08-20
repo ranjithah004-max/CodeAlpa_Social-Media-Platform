@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loop — Mini Social Network</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#" class="brand">LOOP</a>
+      <div id="headerActions"></div>
+    </header>
+    <main id="app">
+      <section id="welcome" class="welcome">
+        <p class="eyebrow">A small place for big ideas</p>
+        <h1>Share what<br />matters to you.</h1>
+        <p>
+          Join a friendly mini social platform to post, comment, like, and
+          follow.
+        </p>
+        <div>
+          <button class="primary" id="registerBtn">Create account</button
+          ><button class="secondary" id="loginBtn">Sign in</button>
+        </div>
+      </section>
+      <section id="feedView" hidden>
+        <div class="layout">
+          <aside class="sidebar">
+            <div id="me"></div>
+            <button id="myProfile" class="link-btn">View my profile</button
+            ><button id="signOut" class="link-btn">Sign out</button>
+          </aside>
+          <section class="feed">
+            <form id="postForm" class="composer">
+              <textarea
+                id="postContent"
+                maxlength="500"
+                placeholder="What is on your mind?"
+                required
+              ></textarea>
+              <div>
+                <span id="counter">0 / 500</span
+                ><button class="primary">Post</button>
+              </div>
+            </form>
+            <h2>Latest posts</h2>
+            <div id="posts"></div>
+          </section>
+        </div>
+      </section>
+      <section id="profileView" hidden></section>
+    </main>
+    <dialog id="authDialog">
+      <button class="close">×</button>
+      <h2 id="authTitle">Sign in</h2>
+      <form id="authForm">
+        <input id="fullName" placeholder="Full name" required /><input
+          id="username"
+          placeholder="Username"
+          required
+        /><input id="login" placeholder="Email or username" required /><input
+          id="email"
+          type="email"
+          placeholder="Email"
+          required
+        /><input
+          id="password"
+          type="password"
+          placeholder="Password"
+          required
+        /><button class="primary">Continue</button>
+      </form>
+      <button class="link-btn" id="switchAuth"></button>
+    </dialog>
+    <dialog id="commentDialog">
+      <button class="close">×</button>
+      <h2>Comments</h2>
+      <div id="comments"></div>
+      <form id="commentForm">
+        <input
+          id="commentContent"
+          maxlength="300"
+          placeholder="Write a comment…"
+          required
+        /><button class="primary">Comment</button>
+      </form>
+    </dialog>
+    <div id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
